@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Input Memento 設定</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Input Memento 設定</h1>
+        <p>URLマッチングパターンとキーワードを登録してください。</p>
+      </header>
+      <section class="card">
+        <h2>ルール追加</h2>
+        <form id="rule-form">
+          <label class="field">
+            <span>マッチングパターン</span>
+            <input id="pattern" name="pattern" type="text" placeholder="例: https://example.com/*" required />
+          </label>
+          <label class="field">
+            <span>キーワード (改行区切り)</span>
+            <textarea id="keywords" name="keywords" rows="3" placeholder="例:&#10;候補1&#10;候補2" required></textarea>
+          </label>
+          <button type="submit">追加</button>
+        </form>
+      </section>
+      <section class="card">
+        <h2>登録済みルール</h2>
+        <div id="rules-empty" class="muted">まだルールがありません。</div>
+        <ul id="rules" aria-live="polite"></ul>
+      </section>
+      <p id="status" class="muted" role="status" aria-live="polite"></p>
+    </main>
+    <script src="options.js" type="module"></script>
+  </body>
+</html>
